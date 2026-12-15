@@ -17,3 +17,7 @@ note with its address, and to search, export or import them.
 ![The list of all notes](docs/all-notes.png)
 
 Notes are stored locally in the browser and are not sent anywhere.
+
+---
+
+To load it in Chrome, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select the `extension` folder.
