@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tab Notes — all notes</title>
+  <link rel="stylesheet" href="notes.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="heading">
+        <h1>Tab Notes</h1>
+        <p id="count" class="muted"></p>
+      </div>
+      <div class="tools">
+        <input id="search" type="search" placeholder="Search notes" aria-label="Search notes">
+        <button id="export" type="button">Export</button>
+        <button id="import" type="button">Import</button>
+        <input id="file" type="file" accept="application/json,.json" hidden>
+      </div>
+    </header>
+    <p id="status" class="muted" role="status"></p>
+    <ul id="list"></ul>
+    <p id="empty" class="empty" hidden></p>
+  </main>
+  <script src="notes.js"></script>
+</body>
+</html>

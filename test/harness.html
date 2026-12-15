@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tab Notes harness</title>
+  <style>
+    body { font: 15px/1.6 system-ui, sans-serif; max-width: 640px; margin: 40px; }
+    button { font: inherit; padding: 4px 10px; margin-right: 6px; }
+    pre { background: #f2f2f2; padding: 8px; min-height: 2em; }
+  </style>
+</head>
+<body>
+  <h1>Tab Notes harness</h1>
+  <p>Runs <code>extension/content.js</code> against a stand-in for the Chrome
+    APIs. Storage is this origin's localStorage.</p>
+  <p>
+    <button id="toggle">Toolbar click</button>
+    <button id="spa-a">pushState ?view=a</button>
+    <button id="spa-b">pushState ?view=b</button>
+    <button id="reload">Reload page</button>
+  </p>
+  <p>Address: <code id="where"></code></p>
+  <p>Messages sent to the background:</p>
+  <pre id="log"></pre>
+  <p style="height: 1200px">Tall filler so the page scrolls.</p>
+
+  <script src="chrome-shim.js"></script>
+  <script src="../extension/content.js"></script>
+  <script>
+    const where = document.getElementById("where");
+    const show = () => (where.textContent = location.pathname + location.search);
+    show();
+    document.getElementById("toggle").onclick = () => __toggle();
+    document.getElementById("spa-a").onclick = () => (history.pushState({}, "", "?view=a"), show());
+    document.getElementById("spa-b").onclick = () => (history.pushState({}, "", "?view=b"), show());
+    document.getElementById("reload").onclick = () => location.reload();
+  </script>
+</body>
+</html>

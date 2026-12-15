@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Tab Notes — all notes (harness)</title>
+<script>
+  // Loads extension/notes.html with the chrome.* stand-in injected first.
+  fetch("../extension/notes.html")
+    .then((r) => r.text())
+    .then((html) => {
+      html = html.replace(
+        "<head>",
+        '<head><base href="../extension/"><script src="../test/chrome-shim.js"><\/script>'
+      );
+      document.open();
+      document.write(html);
+      document.close();
+    });
+</script>
