@@ -21,3 +21,5 @@ Notes are stored locally in the browser and are not sent anywhere.
 ---
 
 To load it in Chrome, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select the `extension` folder.
+
+[Privacy policy](PRIVACY.md) · Licensed under [PolyForm Noncommercial 1.0.0](LICENSE.md): free for non-commercial use, with the copyright notice kept.
